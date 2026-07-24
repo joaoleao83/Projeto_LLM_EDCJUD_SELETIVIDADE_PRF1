@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triagem IA — EDCJUD1 Seletividade</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<!-- LOGIN OVERLAY -->
+<div id="login-overlay">
+  <div id="login-card">
+    <h1>Triagem IA</h1>
+    <p>EDCJUD1 Seletividade · SuperSapiens · Gemini</p>
+
+    <!-- Etapa 1: Usuário e Senha -->
+    <form id="login-form" autocomplete="on">
+      <label for="login-username">Usuário</label>
+      <input type="text" id="login-username" name="username" placeholder="Seu usuário LDAP" autocomplete="username" required />
+      <label for="login-password">Senha</label>
+      <input type="password" id="login-password" name="password" placeholder="Sua senha" autocomplete="current-password" required />
+      <div id="login-error" class="login-error"></div>
+      <button type="submit" class="btn" id="btn-login">Entrar</button>
+    </form>
+
+    <!-- Etapa 2: Código TOTP -->
+    <form id="totp-form" style="display:none" autocomplete="off">
+      <div class="totp-info">
+        <span class="totp-icon">🔐</span>
+        <span>Verificação em duas etapas</span>
+      </div>
+      <p class="totp-hint">Digite o código de 6 dígitos do seu aplicativo autenticador.</p>
+      <label for="totp-code">Código</label>
+      <input type="text" id="totp-code" name="code" placeholder="000000" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autocomplete="one-time-code" required />
+      <div id="totp-attempts" class="totp-attempts"></div>
+      <div id="totp-error" class="login-error"></div>
+      <button type="submit" class="btn" id="btn-totp">Verificar</button>
+      <button type="button" class="btn secondary" id="btn-totp-back">← Voltar</button>
+    </form>
+  </div>
+</div>
+
+<header>
+  <h1>Triagem IA</h1>
+  <span>Projeto EDCJUD1 Seletividade · SuperSapiens · Gemini</span>
+  <div id="status-dot"></div>
+  <span id="status-label">verificando...</span>
+</header>
+
+<div class="layout">
+  <nav>
+    <button class="active" data-panel="panel-config">⚙ Configuração</button>
+    <button data-panel="panel-me">👤 Meu Perfil</button>
+    <button data-panel="panel-tasks">📋 Tarefas</button>
+    <button data-panel="panel-gemini">🤖 Gemini</button>
+  </nav>
+
+  <main>
+
+    <!-- CONFIG -->
+    <div id="panel-config" class="panel active">
+      <div class="card">
+        <h2>Status da API</h2>
+        <p style="font-size:0.85rem;color:#64748b;margin-bottom:0.5rem">
+          Flask API em <code style="color:#a78bfa">http://127.0.0.1:5001</code>
+        </p>
+        <button class="btn secondary" id="check-health">Verificar /health</button>
+        <div id="health-result" class="result-box"></div>
+      </div>
+
+      <div class="card">
+        <h2>Sessão</h2>
+        <p style="font-size:0.85rem;color:#64748b;margin-bottom:0.8rem">
+          Usuário autenticado via LDAP. O token é gerenciado automaticamente.
+        </p>
+        <div id="session-info" style="font-size:0.85rem;color:#94a3b8;margin-bottom:0.8rem"></div>
+        <button class="btn secondary" id="btn-logout">Sair (Logout)</button>
+      </div>
+    </div>
+
+    <!-- ME -->
+    <div id="panel-me" class="panel">
+      <div class="card">
+        <h2>Informações do Usuário</h2>
+        <div id="me-result" class="result-box"></div>
+      </div>
+    </div>
+
+    <!-- TAREFAS -->
+    <div id="panel-tasks" class="panel">
+      <div class="card">
+        <h2>Buscar Tarefas (NUPs)</h2>
+        <p style="font-size:0.85rem;color:#64748b;margin-bottom:0.5rem">
+          Todos os filtros são opcionais. Retorna a lista de NUPs das tarefas abertas.
+        </p>
+        <div class="row">
+          <div>
+            <label>Setor Responsável</label>
+            <div class="multiselect" id="ms-setor">
+              <button type="button" class="multiselect-toggle" id="ms-setor-toggle">
+                <span id="ms-setor-label">Carregando...</span>
+                <span class="grupo-arrow">▸</span>
+              </button>
+              <div class="multiselect-dropdown" id="ms-setor-dropdown" style="display:none">
+                <label class="multiselect-all">
+                  <input type="checkbox" id="ms-setor-all" /> Selecionar todos
+                </label>
+                <div class="multiselect-list" id="ms-setor-list">
+                  <span class="etiqueta-loading">Carregando...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label>Pasta</label>
+            <div class="multiselect" id="ms-pasta">
+              <button type="button" class="multiselect-toggle" id="ms-pasta-toggle">
+                <span id="ms-pasta-label">Carregando...</span>
+                <span class="grupo-arrow">▸</span>
+              </button>
+              <div class="multiselect-dropdown" id="ms-pasta-dropdown" style="display:none">
+                <label class="multiselect-all">
+                  <input type="checkbox" id="ms-pasta-all" /> Selecionar todos
+                </label>
+                <div class="multiselect-list" id="ms-pasta-list">
+                  <span class="etiqueta-loading">Carregando...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <label>Observação (busca parcial)</label>
+        <input type="text" id="observacao" placeholder="ex: urgente" />
+        <label>Etiquetas</label>
+        <div id="etiquetas-grupos">
+          <div class="etiqueta-grupo">
+            <button type="button" class="etiqueta-grupo-header" data-grupo="etiquetas-usuario">
+              <span>👤 Etiquetas do Usuário</span><span class="grupo-arrow">▸</span>
+            </button>
+            <div id="etiquetas-usuario" class="etiquetas-list etiqueta-grupo-body" style="display:none">
+              <span class="etiqueta-loading">Carregando...</span>
+            </div>
+          </div>
+          <div class="etiqueta-grupo">
+            <button type="button" class="etiqueta-grupo-header" data-grupo="etiquetas-setor">
+              <span>🏢 Etiquetas de Setor</span><span class="grupo-arrow">▸</span>
+            </button>
+            <div id="etiquetas-setor" class="etiquetas-list etiqueta-grupo-body" style="display:none">
+              <span class="etiqueta-loading">Carregando...</span>
+            </div>
+          </div>
+          <div class="etiqueta-grupo">
+            <button type="button" class="etiqueta-grupo-header" data-grupo="etiquetas-unidade">
+              <span>🏛 Etiquetas de Unidade</span><span class="grupo-arrow">▸</span>
+            </button>
+            <div id="etiquetas-unidade" class="etiquetas-list etiqueta-grupo-body" style="display:none">
+              <span class="etiqueta-loading">Carregando...</span>
+            </div>
+          </div>
+          <div class="etiqueta-grupo">
+            <button type="button" class="etiqueta-grupo-header" data-grupo="etiquetas-orgao">
+              <span>⚖ Etiquetas de Órgão Central</span><span class="grupo-arrow">▸</span>
+            </button>
+            <div id="etiquetas-orgao" class="etiquetas-list etiqueta-grupo-body" style="display:none">
+              <span class="etiqueta-loading">Carregando...</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn" id="btn-get-tasks">Buscar Tarefas</button>
+        <div id="tasks-result" class="result-box"></div>
+      </div>
+
+      <!-- Seleção de NUPs -->
+      <div class="card" id="nup-selection-card" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem">
+          <h2 style="margin:0">Selecionar NUPs para o Gemini</h2>
+          <span id="selection-counter" class="selection-counter">0 selecionado(s)</span>
+        </div>
+        <p class="selection-hint">Selecione os NUPs que deseja processar e depois vá para o painel Gemini.</p>
+        <div class="selection-actions">
+          <button class="btn secondary" id="btn-select-all">Selecionar todos</button>
+          <button class="btn secondary" id="btn-clear-selection">Limpar seleção</button>
+          <button class="btn" id="btn-go-gemini" disabled>Ir para Gemini →</button>
+        </div>
+        <input type="text" id="nup-filter" placeholder="Filtrar NUPs — digite parte do número..." style="margin-bottom:0.6rem" />
+        <div id="nup-checklist" class="nup-checklist"></div>
+      </div>
+    </div>
+
+    <!-- GEMINI -->
+    <div id="panel-gemini" class="panel">
+      <div class="card">
+        <h2>Processar com Gemini</h2>
+
+        <div id="nup-section">
+          <!-- NUPs selecionados vindos do painel Tarefas -->
+          <div id="selected-nups-display" class="selected-nups-display">
+            <div class="no-nups-warning">
+              ⚠ Nenhum NUP selecionado. Vá até o painel <strong>Tarefas</strong>, busque as tarefas e selecione os NUPs que deseja processar.
+            </div>
+          </div>
+          <div class="row" style="margin-top:0.8rem">
+            <div>
+              <label>Limite de documentos por NUP</label>
+              <input type="number" id="gemini-doc-limit" value="10" min="1" max="50" />
+            </div>
+            <div>
+              <label>Ordem dos documentos</label>
+              <select id="gemini-order">
+                <option value="DESC">DESC — mais recentes primeiro</option>
+                <option value="ASC">ASC — mais antigos primeiro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:0.8rem">
+            <div style="flex:1;min-width:200px">
+              <label>Tipo de documento</label>
+              <div class="multiselect" id="ms-tipodoc">
+                <button type="button" class="multiselect-toggle" id="ms-tipodoc-toggle">
+                  <span id="ms-tipodoc-label">Todos os tipos</span>
+                  <span class="grupo-arrow">▸</span>
+                </button>
+                <div class="multiselect-dropdown" id="ms-tipodoc-dropdown" style="display:none">
+                  <div id="ms-tipodoc-selected-area" class="tipodoc-selected-area" style="display:none"></div>
+                  <div class="tipodoc-search-row">
+                    <label class="multiselect-all">
+                      <input type="checkbox" id="ms-tipodoc-all" /> Todos
+                    </label>
+                    <input type="text" id="ms-tipodoc-search" placeholder="Buscar tipo..." />
+                  </div>
+                  <div class="multiselect-list" id="ms-tipodoc-list">
+                    <span class="etiqueta-loading">Carregando...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="flex:1;min-width:200px">
+              <label>Descrição da juntada (movimento)</label>
+              <textarea id="gemini-descricao" rows="2" placeholder="Digite um ou mais termos (um por linha). Busca parcial OR entre os termos."></textarea>
+            </div>
+            <div style="flex:1;min-width:200px">
+              <label>Descrição (outros) <span class="label-hint">— inclui documentos OUTROS com termos correspondentes</span></label>
+              <textarea id="gemini-descricao-outros" rows="2" placeholder="Termos para incluir documentos com tipo OUTROS cuja descrição contenha um deles (OR). Combinado com o filtro de Tipo via OR."></textarea>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <h2>Prompt e Parâmetros</h2>
+
+        <div class="prompt-label-row">
+          <label>Prompt (instrução para o modelo) *</label>
+          <div class="prompt-file-actions">
+            <button type="button" class="btn-txt" id="btn-prompt-load" title="Carregar de arquivo .md">📂 Carregar</button>
+            <button type="button" class="btn-txt" id="btn-prompt-save" title="Salvar em arquivo .md">💾 Salvar</button>
+            <input type="file" id="input-prompt-file" accept=".md" style="display:none" />
+          </div>
+        </div>
+        <textarea id="gemini-prompt" rows="4" placeholder="ex: Resuma os principais pontos deste processo e indique se há urgência."></textarea>
+
+        <div class="prompt-label-row">
+          <label>System Prompt (opcional)</label>
+          <div class="prompt-file-actions">
+            <button type="button" class="btn-txt" id="btn-system-load" title="Carregar de arquivo .md">📂 Carregar</button>
+            <button type="button" class="btn-txt" id="btn-system-save" title="Salvar em arquivo .md">💾 Salvar</button>
+            <input type="file" id="input-system-file" accept=".md" style="display:none" />
+          </div>
+        </div>
+        <textarea id="gemini-system" rows="2" placeholder="Deixe em branco para usar o padrão do servidor."></textarea>
+
+        <div class="row">
+          <div>
+            <label>Modelo</label>
+            <select id="gemini-model">
+              <option value="gemini-3.1-pro-preview" selected>gemini-3.1-pro-preview</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              <option value="gemini-1.5-pro">gemini-1.5-pro</option>
+            </select>
+          </div>
+          <div>
+            <label>Temperature (0–1)</label>
+            <input type="number" id="gemini-temp" value="0.7" min="0" max="1" step="0.05" />
+          </div>
+          <div>
+            <label>Top-p (0–1)</label>
+            <input type="number" id="gemini-top-p" value="0.95" min="0" max="1" step="0.05" />
+          </div>
+          <div>
+            <label>Max tokens</label>
+            <input type="number" id="gemini-tokens" value="65535" min="100" max="65535" />
+          </div>
+        </div>
+
+        <button class="btn" id="btn-send-gemini">Enviar para Gemini</button>
+        <div id="gemini-result" class="result-box"></div>
+      </div>
+
+      <!-- Tabela de avaliação gerada dinamicamente pelo app.js (renderEvalTable) -->
+    </div>
+
+  </main>
+</div>
+
+<script src="env-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

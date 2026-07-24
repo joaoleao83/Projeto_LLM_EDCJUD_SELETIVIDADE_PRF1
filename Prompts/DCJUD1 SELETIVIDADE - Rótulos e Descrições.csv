@@ -1,0 +1,33 @@
+Rótulo,Descrição
+SENTENÇA PGTO PFE,Caso seja sentença de extinção por pagamento com manifestação FAVORÁVEL da exequente.
+SENTENÇA PGTO CONTRÁRIA,Caso seja sentença de extinção por pagamento com manifestação CONTRÁRIA da exequente.
+SENTENÇA PRESCRIÇÃO FAVORÁVEL,Caso haja sentença de extinção por prescrição com manifestação FAVORÁVEL da exequente.
+SENTENÇA PRESCRIÇÃO CONTRÁRIA,Caso haja sentença de extinção por prescrição com manifestação CONTRÁRIA da exequente.
+SENTENÇA TEMA 1184,"Caso haja sentença de extinção por ausência de interesse de agir, com base no Tema 1184 do STF."
+SENTENÇA DESISTÊNCIA DA AÇÃO,Caso haja sentença de extinção por desistência da ação.
+SENTENÇA ABANDONO DA CAUSA,Caso haja sentença de extinção por abandono da causa.
+SENTENÇA DE CANCELAMENTO CDA,Caso haja uma sentença de extinção do processo por cancelamento da Certidão da Dívida Ativa (CDA).
+SENTENÇA DE PRÉ-EXECUÇÃO ACOLHIDA,Caso haja sentença acolhendo a exceção de pré-executividade suscitada pela parte.
+SENTENÇA ÓBITO,Caso haja sentença de extinção do processo por óbito da parte executada.
+SENTENÇA OUTRAS,Caso haja sentença em outras situações.
+MANIFESTAÇÃO DE PRESCRIÇÃO SEM SENTENÇA,"Caso haja manifestação da parte exequente informando não haver causa suspensiva ou interruptiva da prescrição, sem haver sentença no processo."
+APRESENTAR CONTRARRAZÕES,Caso haja necessidade de se apresentar contrarrazões.
+MANIFESTAR TEMA 1184 STF,Caso haja necessidade de se manifestar especificamente sobre a Resolução n. 547 de 2024 do CNJ ou o Tema 1.184 do STF.
+MANIFESTAR PRESCRIÇÃO INTERCORRENTE,Caso haja necessidade de se manifestar especificamente sobre prescrição intercorrente.
+MANIFESTAR EXCEÇÃO DE PRÉ-EXECUTIVIDADE,Caso haja necessidade de se manifestar especificamente sobre exceção de pré-executividade.
+MANIFESTAR PAGAMENTO,Caso haja necessidade de se manifestar sobre alegação de pagamento ou quitação pela parte executada.
+MANIFESTAR PARCELAMENTO,Caso haja necessidade de se manifestar sobre pedido de parcelamento ou manutenção de parcelamento.
+MANIFESTAR DOCUMENTOS DA CEF,Caso haja necessidade de se manifestar sobre documentos juntados pela Caixa Econômica Federal (CEF).
+MANIFESTAR PETIÇÃO DA PARTE EXECUTADA,Caso haja necessidade de se manifestar especificamente sobre qualquer petição da parte executada.
+PROCESSO SUSPENSO PELO ART. 40 COM MANIFESTAÇÃO FAVORÁVEL,"Caso a suspensão seja com base no art. 40 da Lei de Execução Fiscal, com manifestação FAVORÁVEL da parte exequente."
+PROCESSO SUSPENSO PELO ART. 40 SEM MANIFESTAÇÃO FAVORÁVEL,"Caso a suspensão seja com base no art. 40 da Lei de Execução Fiscal, sem manifestação FAVORÁVEL da parte exequente."
+PROCESSO SUSPENSO POR TRANSAÇÃO OU PARCELAMENTO COM MANIFESTAÇÃO FAVORÁVEL,"Caso a suspensão seja com base em transação ou formalização do parcelamento do débito/dívida, com manifestação FAVORÁVEL da parte exequente."
+PROCESSO SUSPENSO POR TRANSAÇÃO OU PARCELAMENTO SEM MANIFESTAÇÃO FAVORÁVEL,"Caso a suspensão seja com base em transação ou formalização do parcelamento do débito/dívida, sem manifestação FAVORÁVEL da parte exequente."
+PROCESSO SUSPENSO POR MOTIVOS DIVERSOS COM MANIFESTAÇÃO FAVORÁVEL,"Caso a suspensão seja por outros motivos, com manifestação FAVORÁVEL da parte exequente."
+PROCESSO SUSPENSO POR MOTIVOS DIVERSOS SEM MANIFESTAÇÃO FAVORÁVEL,"Caso a suspensão seja por outros motivos, sem manifestação FAVORÁVEL da parte exequente."
+PEDIDO DE SUSPENSÃO FORMULADO SEM APRECIAÇÃO JUDICIAL,"Caso haja pedido expresso de suspensão pela parte exequente, sem decisão judicial que determine a suspensão."
+VERIFICAR PARCELAMENTO FORMALIZADO OU EM FORMALIZAÇÃO,Caso haja parcelamento formalizado ou em formalização.
+VERIFICAR BLOQUEIO DE VALORES,Caso haja informação de bloqueio de valores pelo sistema BACENJUD ou SISBAJUD do Judiciário.
+ADOTAR PROVIDÊNCIAS ADMINISTRATIVAS,Caso haja algum pedido para adotar providência administrativa. Por exemplo: juntar um processo administrativo.
+VERIFICAR GARANTIA ÚTIL,"Caso haja penhora efetiva de bens, considerando apenas quando houver determinação judicial da penhora, não apenas acautelamento de bens."
+PETICIONAR SUSPENSÃO ART. 40,Caso NÃO haja nenhuma das situações anteriores (Default/Caso Padrão).

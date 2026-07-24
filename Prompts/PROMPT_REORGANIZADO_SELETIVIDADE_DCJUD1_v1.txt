@@ -1,0 +1,34 @@
+﻿A SAÍDA DEVE RETORNAR apenas UMA ÚNICA EXPRESSÃO (um rótulo), nada mais que isso. O valor da saída deve ser o RÓTULO correspondente ao primeiro caso que ocorrer na seguinte ordem de prioridade:
+1) Caso haja sentença proferida ou trânsito em julgado, verifique as seguintes situações:
+1.1) SENTENÇA PGTO PFE: Caso seja sentença de extinção por pagamento com manifestação FAVORÁVEL da exequente.
+1.2) SENTENÇA PGTO CONTRÁRIA: Caso seja sentença de extinção por pagamento com manifestação CONTRÁRIA da exequente.
+1.3) SENTENÇA PRESCRIÇÃO FAVORÁVEL: Caso haja sentença de extinção por prescrição com manifestação FAVORÁVEL da exequente.
+1.4) SENTENÇA PRESCRIÇÃO CONTRÁRIA: Caso haja sentença de extinção por prescrição com manifestação CONTRÁRIA da exequente.
+1.5) SENTENÇA TEMA 1184: Caso haja sentença de extinção por ausência de interesse de agir, com base no Tema 1184 do STF.
+1.6) SENTENÇA DESISTÊNCIA DA AÇÃO: Caso haja sentença de extinção por desistência da ação.
+1.7) SENTENÇA ABANDONO DA CAUSA: Caso haja sentença de extinção por abandono da causa.
+1.8) SENTENÇA DE CANCELAMENTO CDA: Caso haja uma sentença de extinção do processo por cancelamento da Certidão da Dívida Ativa (CDA).
+1.9) SENTENÇA DE PRÉ-EXECUÇÃO ACOLHIDA: Caso haja sentença acolhendo a exceção de pré-executividade suscitada pela parte.
+1.10) SENTENÇA ÓBITO: Caso haja sentença de extinção do processo por óbito da parte executada.
+1.11) SENTENÇA OUTRAS: Caso haja sentença em outras situações.
+2) MANIFESTAÇÃO DE PRESCRIÇÃO SEM SENTENÇA: Caso haja manifestação da parte exequente informando não haver causa suspensiva ou interruptiva da prescrição, sem haver sentença no processo.
+3) APRESENTAR CONTRARRAZÕES: Caso haja necessidade de se apresentar contrarrazões.
+4) MANIFESTAR TEMA 1184 STF: Caso haja necessidade de se manifestar especificamente sobre a Resolução n. 547 de 2024 do CNJ ou o Tema 1.184 do STF.
+5) MANIFESTAR PRESCRIÇÃO INTERCORRENTE: Caso haja necessidade de se manifestar especificamente sobre prescrição intercorrente.
+6) MANIFESTAR EXCEÇÃO DE PRÉ-EXECUTIVIDADE: Caso haja necessidade de se manifestar especificamente sobre exceção de pré-executividade.
+7) MANIFESTAR PAGAMENTO: Caso haja necessidade de se manifestar sobre alegação de pagamento ou quitação pela parte executada.
+8) MANIFESTAR PARCELAMENTO: Caso haja necessidade de se manifestar sobre pedido de parcelamento ou manutenção de parcelamento.
+9) MANIFESTAR DOCUMENTOS DA CEF: Caso haja necessidade de se manifestar sobre documentos juntados pela Caixa Econômica Federal (CEF).
+10) MANIFESTAR PETIÇÃO DA PARTE EXECUTADA: Caso haja necessidade de se manifestar especificamente sobre qualquer petição da parte executada.
+11) Caso o processo esteja suspenso por determinação judicial, verifique as seguintes situações:
+11.1) PROCESSO SUSPENSO PELO ART. 40 COM MANIFESTAÇÃO FAVORÁVEL: Caso a suspensão seja com base no art. 40 da Lei de Execução Fiscal, com manifestação FAVORÁVEL da parte exequente.
+11.2) PROCESSO SUSPENSO PELO ART. 40 SEM MANIFESTAÇÃO FAVORÁVEL: Caso a suspensão seja com base no art. 40 da Lei de Execução Fiscal, sem manifestação FAVORÁVEL da parte exequente.
+11.3) PROCESSO SUSPENSO POR TRANSAÇÃO OU PARCELAMENTO COM MANIFESTAÇÃO FAVORÁVEL: Caso a suspensão seja com base em transação ou formalização do parcelamento do débito/dívida, com manifestação FAVORÁVEL da parte exequente.
+11.4) PROCESSO SUSPENSO POR TRANSAÇÃO OU PARCELAMENTO SEM MANIFESTAÇÃO FAVORÁVEL: Caso a suspensão seja com base em transação ou formalização do parcelamento do débito/dívida, sem manifestação FAVORÁVEL da parte exequente.
+11.5) PROCESSO SUSPENSO POR MOTIVOS DIVERSOS COM MANIFESTAÇÃO FAVORÁVEL: Caso a suspensão seja por outros motivos, com manifestação FAVORÁVEL da parte exequente.
+11.6) PROCESSO SUSPENSO POR MOTIVOS DIVERSOS SEM MANIFESTAÇÃO FAVORÁVEL: Caso a suspensão seja por outros motivos, sem manifestação FAVORÁVEL da parte exequente.
+12) PEDIDO DE SUSPENSÃO FORMULADO SEM APRECIAÇÃO JUDICIAL: Caso haja pedido expresso de suspensão pela parte exequente, sem decisão judicial que determine a suspensão.
+13) VERIFICAR PARCELAMENTO FORMALIZADO OU EM FORMALIZAÇÃO: Caso haja parcelamento formalizado ou em formalização.
+14) VERIFICAR GARANTIA ÚTIL: Caso haja qualquer garantia útil no processo de execução fiscal, como bloqueio de valores ou penhora efetiva de bens.
+Default (Caso Padrão):
+15) PETICIONAR SUSPENSÃO ART. 40: Caso NÃO haja nenhuma das situações anteriores.
